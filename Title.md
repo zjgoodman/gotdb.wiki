@@ -1,5 +1,5 @@
 #**IGoTDB**
-###Internet Game of Thrones Database
+**Internet Game of Thrones Database**
 
 ***
 ![http://www.startres.net/startresWP/wp-content/uploads/2013/05/game-of-thrones-up-net-map-westeros-1214206.jpg](http://www.startres.net/startresWP/wp-content/uploads/2013/05/game-of-thrones-up-net-map-westeros-1214206.jpg)
