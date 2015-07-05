@@ -18,3 +18,10 @@ The middle ground however, is quite barren. A gap is present, one that can be fi
 
 ***
 ## What are the use cases?
+touched on in the problem section, our goal is to be a jack-of-all-trades site, one that has the aesthetically pleasing views of a simple site, but also sufficient descriptions for those who wish to dive deeper. Let's look at the two extremes of user: one that wishes to keep things simplistic and one that wishes to really dig deep.
+
+#####Case 1: The Simple User
+Jack is chatting with some friends who are much more hardcore Game of Thrones fans than him. He overhears them arguing over the Stormlands which he never really remembers hearing about. Wishing to know what this place is, in two clicks he goes from Home to Regions then Regions to The Stormlands. Once here he sees that this is the home of the Baratheon's, now satisfield he leaves the site.
+
+#####Case 2: The Eager Beaver
+Jill has never seen Game of Thrones before, doesn't really have a desire to watch it, but wishes to learn  about the world. Coming to our home page, she decides that she will learn one family/house per day until she finishes. Starting with a click on House Stark (because that's a pretty snazzy direwolf image) she sees that their home is The North and that their castle is Winterfell, also following those links to the region and castle to learn more about them. Now, making her way through the Stark family, she sees that Eddard Stark is played by Sean Bean (who she likes but somehow didn't know was in this show, not like his role was short or anything like that) and decides to watch the show because she thinks any show with Sean Bean must be great.
