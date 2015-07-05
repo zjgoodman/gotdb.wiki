@@ -8,9 +8,13 @@
 ##Group: Deadline Is Coming
 ### Members:
 Michael Gutierrez
+
 Scott Stephens
+
 Lucas Harrison
+
 Zachary Goodman
+
 Matt Hauglund
 
 ***
