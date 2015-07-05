@@ -24,7 +24,8 @@ A Game of Thrones database that will be categorized by people, castles, and regi
 
 The goal of this wiki is to explain the usefulness of a Game of Thrones database, and to describe the tools we used in the development of the site, as well as how we used these tools to accomplish the tasks at hand.
 
-**Tools Used:**
+
+### Tools Used:
 * [Apiary](https://apiary.io/)
 * [Beautiful Soup](http://www.crummy.com/software/BeautifulSoup/)
 * [Bootstrap](http://getbootstrap.com/)
