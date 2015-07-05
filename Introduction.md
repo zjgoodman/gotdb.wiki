@@ -18,7 +18,7 @@ The middle ground however, is quite barren. A gap is present, one that can be fi
 
 ***
 ## What are the use cases?
-touched on in the problem section, our goal is to be a jack-of-all-trades site, one that has the aesthetically pleasing views of a simple site, but also sufficient descriptions for those who wish to dive deeper. Let's look at the two extremes of user: one that wishes to keep things simplistic and one that wishes to really dig deep.
+Touched on in the problem section, our goal is to be a jack-of-all-trades site, one that has the aesthetically pleasing views of a simple site, but also sufficient descriptions for those who wish to dive deeper. Let's look at the two extremes of user: one that wishes to keep things simplistic and one that wishes to really dig deep.
 
 ######Case 1: The Simple User
 Jack is chatting with some friends who are much more hardcore Game of Thrones fans than him. He overhears them arguing over the Stormlands which he never really remembers hearing about. Wishing to know what this place is, in two clicks he goes from Home to Regions then Regions to The Stormlands. Once here he sees that this is the home of the Baratheon's, now satisfield he leaves the site.
