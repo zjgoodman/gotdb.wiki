@@ -65,7 +65,7 @@ Although the initial set-up of this code took a while and may seem like overkill
 
 **More Information on Beautiful Soup:**
 
-*[Beautiful Soup documentation](http://www.crummy.com/software/BeautifulSoup/bs4/doc/)
+* [Beautiful Soup documentation](http://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 
-*[A simple Beautiful Soup tutorial](http://zevross.com/blog/2014/05/16/using-the-python-library-beautifulsoup-to-extract-data-from-a-webpage-applied-to-world-cup-rankings/)
+* [A simple Beautiful Soup tutorial](http://zevross.com/blog/2014/05/16/using-the-python-library-beautifulsoup-to-extract-data-from-a-webpage-applied-to-world-cup-rankings/)
 ***
