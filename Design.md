@@ -45,20 +45,20 @@ The loop goes through each place we wish to search, formatted as the wiki URLs h
 ######def BeautifulSoup(page):
 _Constructs a BeautifulSoup object using the html document page, BeautifulSoup is capable of taking many different kinds of pages/documents but for our purpose just html was used._
 
-
+---------------------------------------------------------------------------------------------------------
 
 Next Beautiful Soup's binary find method is used to find the location of the description text (most find method calls will need to be page specific):
 
 ######def BeautifulSoup.find(tar, **attributes):
 _Returns the text located within a tar (like 'div') that has all of the passed attributes (attributes are passed in dictionary format, as seen with id = "mw-content-text" in above), if there are multiple places that fit what you wish to find, the first will be returned. If no attributes are passed, the first line of the html doc that matches tar will be returned._
 
-
+---------------------------------------------------------------------------------------------------------
 
 Now that we have found our desired location (where the description text is) we would like to pull all of the paragraphs from this section. This is where Beautiful Soup's find all methods comes in handy:
 
 ######def BeautifulSoup.find_all(tar, **attributes):
 _Extremely similar to the find method listed above, however find_all creates a generator with all instances that match the given tar and attributes instead of returning only the first match_
 
-
+---------------------------------------------------------------------------------------------------------
 
 With all needed data collected, we are left with clean-up. Many of the paragraphs pulled with find_all are riddled with brackets that were used for html coding and make the raw data very unpleasant. To fix this, the raw data was cast to a string and any brackets along with the text inside of it were removed using the two while-loops posted in the above code.
