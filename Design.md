@@ -65,6 +65,7 @@ With all needed data collected, we are left with clean-up. Many of the paragraph
 
 Although the initial set-up of this code took a while and may seem like overkill, any future places we wish to look up can now be appended to the list without any other modification to the code needed.
 ---------------------------------------------------------------------------------------------------------
+
 **More Information on Beautiful Soup:**
 
 *[Beautiful Soup documentation](http://www.crummy.com/software/BeautifulSoup/bs4/doc/)
