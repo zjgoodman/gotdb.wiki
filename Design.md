@@ -28,7 +28,7 @@ for place in ('Winterfell', 'Storm\'s_End', 'Casterly_Rock', 'The_North', 'The_S
 			start = parag.find('<')
 			cut = start
 			end = parag.find('>')
-```
+
 			while (start < end):
 				start += 1
 				if parag[start] == '<':
@@ -46,4 +46,5 @@ for place in ('Winterfell', 'Storm\'s_End', 'Casterly_Rock', 'The_North', 'The_S
 					cut = start
 			parag = parag[:cut] + parag[end + 1:] #removed bracketed section
 		print(parag)
-	print('\n\n')`
+	print('\n\n')
+```
