@@ -1,7 +1,5 @@
 # Design & Tools
 
-***
-
 ## Data Scraping with Beautiful Soup
 Surprisingly, with a topic as popular as Game of Thrones, there were no easy to find databases relevant to the information we wished to collect. Thus, the next best resource for us was wikis. Unfortunately, pulling information off a wiki is much more difficult than from a table or database as there are many dividers, images, and links to avoid when attempting to pull useful data. Beautiful Soup is a great resource to help overcome these challenges.
 Below is the code used to pull descriptions from various Game of Thrones Wikia pages (coded in Python):
@@ -63,7 +61,6 @@ _Extremely similar to the find method listed above, however find_all creates a g
 
 With all needed data collected, we are left with clean-up. Many of the paragraphs pulled with find_all are riddled with brackets that were used for html coding and make the raw data very unpleasant. To fix this, the raw data was cast to a string and any brackets along with the text inside of it were removed using the two while-loops posted in the above code.
 Although the initial set-up of this code took a while and may seem like overkill, any future places we wish to look up can now be appended to the list without any other modification to the code needed.
----------------------------------------------------------------------------------------------------------
 
 **More Information on Beautiful Soup:**
 
