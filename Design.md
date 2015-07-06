@@ -5,9 +5,9 @@
 ## Data Scraping with Beautiful Soup
 Surprisingly, with a topic as popular as Game of Thrones, there were no easy to find databases relevant to the information we wished to collect. Thus, the next best resource for us was wikis. Unfortunately, pulling information off a wiki is much more difficult than from a table or database as there are many dividers, images, and links to avoid when attempting to pull useful data. Beautiful Soup is a great resource to help overcome these challenges.
 Below is the code used to pull descriptions from various Game of Thrones Wikia pages (coded in Python):
-`print("\nPlaces:\n")`
-`regions = False`
-`houses = False`
+``print("\nPlaces:\n")``
+``regions = False``
+``houses = False``
 `````for place in ('Winterfell', 'Storm\'s_End', 'Casterly_Rock', 'The_North', 'The_Stormlands', 'The_Westerlands', 'House_Stark', 'House_Baratheon', 'House_Lannister'):`````
 	`````#place = 'Winterfell'`````
 	`````if place == 'The_North':`````
