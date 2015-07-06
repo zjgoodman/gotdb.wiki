@@ -27,14 +27,14 @@ for place in ('Winterfell', 'Storm\'s_End', 'Casterly_Rock', 'The_North', 'The_S
 		while parag.find('<') != -1 and parag.find('>') != -1:
 			start = parag.find('<')
 			cut = start
-			end = parag.find('>')
+			end = parag.find('>')``
 
 			while (start < end):
 				start += 1
 				if parag[start] == '<':
 					cut = start
 			parag = parag[:cut] + parag[end + 1:] #removed bracketed section
-		#Parse out any brackets and references inbetween``
+		#Parse out any brackets and references inbetween
 		while parag.find('[') != -1 and parag.find(']') != -1:
 			start = parag.find('[')
 			cut = start
