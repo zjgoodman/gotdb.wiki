@@ -88,4 +88,20 @@ _The database is split into 3 main models: People, Castles, Regions. With our sc
 
 * Bio: Biography of the character based primarily on the show
 
-People encompasses both major and minor characters in the GoT universe. The House attribute will link to the House page, Home will link to the castle page if there is one. Info for people pulled from [Westeros.org](www.westeros.org).
+People encompasses both major and minor characters in the GoT universe. The House attribute will link to the House page. Home will link to the castle page if there is one. Info for people pulled from [Westeros.org](www.westeros.org).
+
+
+### Castles:
+###### Attributes:
+* Name: Name of the castle
+
+* Location: Which region the castle is located in
+
+* Ruling Family: Past and present families that ruled over the castle/city
+
+* Description: A description of the castle and possibly a more detailed location (varies)
+
+* History: A history of relevant events that have taken place at the castle
+
+Castle encompasses all landmark castles/cities that people included hail from. The location attribute will link to our region model. Ruling family will link to the House page related to that family. Info for castles pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
+
