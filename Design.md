@@ -158,6 +158,8 @@ So for example if I wanted to pull up information for Ned Stark I would simply s
 
 This would return: {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
 
+See [Apiary Documentation](http://docs.gotapi.apiary.io/#) for more information
+
 # Tests
 ## Testing the model
 Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given paramaters and then use the instance's methods to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the paramaters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly. 
