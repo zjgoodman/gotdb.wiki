@@ -124,40 +124,38 @@ Regions encompasses all regions where a major or minor character may hail from. 
 ### API with Django REST framework
 
 Our goal was to turn the information found in the database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize classes for each model. This basically tells our api what information to pull from the model and package up. for example, in the person model we are pull attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
-'''
-class PeopleSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Person
-        fields = ('id', 'first_name', 'last_name', 'status', 'bio')
-'''
+
+`class PeopleSerializer(serializers.ModelSerializer):`
+    `class Meta:`
+        `model = Person`
+        `fields = ('id', 'first_name', 'last_name', 'status', 'bio')`
+
 The class that does the JSON parsing is in the view.py file. It is called JSONResponse. It automatically takes in a serialized data packet and formats it accordingly.
-'''
-class JSONResponse(HttpResponse):
-    """
-    An HttpResponse that renders its content into JSON.
-    """
-    def __init__(self, data, **kwargs):
-        content = JSONRenderer().render(data)
-        kwargs['content_type'] = 'application/json'
-        super(JSONResponse, self).__init__(content, **kwargs)
-'''
+
+`class JSONResponse(HttpResponse):`
+    `def __init__(self, data, **kwargs):`
+        `content = JSONRenderer().render(data)`
+        `kwargs['content_type'] = 'application/json'`
+        `super(JSONResponse, self).__init__(content, **kwargs)`
+
 On the user side we have created special views for the api similar to our regular views for accessing our web pages. The views simply take in a GET request, looks up the requested data in the database, and serializes it using our serialize classes. We can then send this serialized data into our JSON parser and return it to the user. 
-'''
-def person_api_list(request):
-    """
-    List all code snippets, or create a new snippet.
-    """
-    if request.method == 'GET':
-        people = Person.objects.all()
-        serializer = PeopleSerializer(people, many=True)
-        return JSONResponse(serializer.data)
-'''
-The last step was to set up the url paths to get to these views. GET commands to:  /content/api/section/detail
+
+`def person_api_list(request):`
+    `"""`
+    `List all code snippets, or create a new snippet.`
+    `"""`
+    `if request.method == 'GET':`
+        `people = Person.objects.all()`
+        `serializer = PeopleSerializer(people, many=True)`
+        `return JSONResponse(serializer.data)`
+
+The last step was to set up the url paths to get to these views. GET commands to:          /content/api/section/detail
 where section is people, castles, regions and detail is a single item in that section.
+
 So for example if I wanted to pull up information for Ned Stark I would simply send a GET request to:
-/content/api/people/Ned_Stark/
+    /content/api/people/Ned_Stark/
 This would return: 
-{"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
+    {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
 
 # Tests
 ## Testing the model
