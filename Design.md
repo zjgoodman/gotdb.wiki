@@ -48,7 +48,7 @@ _Constructs a BeautifulSoup object using the html document page, BeautifulSoup i
 Next Beautiful Soup's binary find method is used to find the location of the description text (most find method calls will need to be page specific):
 
 ######def BeautifulSoup.find(tar, **attributes):
-_Returns the text located within a tar (like 'div') that has all of the passed attributes (attributes are passed in dictionary format, as seen with id = "mw-content-text" in above), if there are multiple places that fit what you wish to find, the first will be returned. If no attributes are passed, the first line of the html doc that matches tar will be returned._
+_Returns the text located within a tar (like 'div') that has all of the passed attributes (attributes are passed in dictionary format, as seen with id = "mw-content-text" in above code snippet), if there are multiple places that fit what you wish to find, the first will be returned. If no attributes are passed, the first line of the html doc that matches tar will be returned._
 
 ---------------------------------------------------------------------------------------------------------
 
