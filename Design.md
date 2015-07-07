@@ -120,3 +120,10 @@ Castles encompasses all landmark castles/cities that people included hail from. 
 * History: A history of relevant events that have taken place in that region
 
 Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
+
+# Tests
+## Testing the model
+Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given paramaters and then use the instance's methods to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the paramaters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly. 
+
+## Testing the api
+Another test that will be fully imlemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended. 
