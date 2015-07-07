@@ -117,4 +117,4 @@ Castles encompasses all landmark castles/cities that people included hail from. 
 
 * History: A history of relevant events that have taken place in that region
 
-Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pull from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
+Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
