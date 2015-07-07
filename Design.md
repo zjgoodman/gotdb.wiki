@@ -103,5 +103,18 @@ People encompasses both major and minor characters in the GoT universe. The Hous
 
 * History: A history of relevant events that have taken place at the castle
 
-Castle encompasses all landmark castles/cities that people included hail from. The location attribute will link to our region model. Ruling family will link to the House page related to that family. Info for castles pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
+Castles encompasses all landmark castles/cities that people included hail from. The location attribute will link to our region model. Ruling family will link to the House page related to that family. Info for castles pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
 
+### Regions:
+###### Attributes:
+* Name: Name of the region
+
+* Capitol: Capitol city of the region
+
+* Ruling Family: Past and present families that ruled over the region.
+
+* Description: A description of the region
+
+* History: A history of relevant events that have taken place in that region
+
+Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pull from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
