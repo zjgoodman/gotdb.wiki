@@ -69,6 +69,8 @@ Although the initial set-up of this code took a while and may seem like overkill
 
 * [A simple Beautiful Soup tutorial](http://zevross.com/blog/2014/05/16/using-the-python-library-beautifulsoup-to-extract-data-from-a-webpage-applied-to-world-cup-rankings/)
 ***
+
+
 ##Database Models
 _The database is split into 3 main models: People, Castles, Regions. With our scraper, each attribute of a person contains a title with ':' followed by the attribute value._
 
