@@ -69,3 +69,23 @@ Although the initial set-up of this code took a while and may seem like overkill
 
 * [A simple Beautiful Soup tutorial](http://zevross.com/blog/2014/05/16/using-the-python-library-beautifulsoup-to-extract-data-from-a-webpage-applied-to-world-cup-rankings/)
 ***
+##Database Models
+_The database is split into 3 main models: People, Castles, Regions. With our scraper, each attribute of a person contains a title with ':' followed by the attribute value._
+
+### People:
+######Attributes:
+* First Name: First name of the character
+
+* Last Name: Last name of the character
+
+* Actor: Person who plays the character in the TV show
+
+* Titles: A list of titles the character had
+
+* Home: Home of the character, might be a castle
+
+* Status: Are they dead or alive
+
+* Bio: Biography of the character based primarily on the show
+
+People encompasses both major and minor characters in the GoT universe. The House attribute will link to the House page, Home will link to the castle page if there is one. Info for people pulled from [Westeros.org](www.westeros.org).
