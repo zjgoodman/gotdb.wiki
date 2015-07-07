@@ -125,10 +125,10 @@ Regions encompasses all regions where a major or minor character may hail from. 
 
 Our goal was to turn the information found in the database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize classes for each model. This basically tells our api what information to pull from the model and package up. for example, in the person model we are pull attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
 
-`class PeopleSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Person
-        fields = ('id', 'first_name', 'last_name', 'status', 'bio')`
+    class PeopleSerializer(serializers.ModelSerializer):
+        class Meta:
+            model = Person
+            fields = ('id', 'first_name', 'last_name', 'status', 'bio')
 
 The class that does the JSON parsing is in the view.py file. It is called JSONResponse. It automatically takes in a serialized data packet and formats it accordingly.
 
