@@ -3,7 +3,7 @@
 Game of Thrones is an extremely popular show and, as is to be expected, there is a ton of web information on it. With many different sites housing information on Game of Thrones, you would think that there would also be a wide variety of sites, but this is not the case. Most Game of Thrones pages fall into one of two categories: (1) too much information or (2) not enough.
 
 ### Too Much Information 
-Most of this info comes from two wikis: [Game of Thrones Wikia](gameofthrones.wikia.com/) and [A Wiki of Ice and Fire](awoiaf.westeros.org/). While wikis definitely have their appeal, some people aren't a fan of the block-y side bars which often provide way more info than desired. They can get lost in the clutter, and quickly lose interest in learning anything more.
+Most of this info comes from two wikis: [Game of Thrones Wiki](gameofthrones.wikia.com/) and [A Wiki of Ice and Fire](awoiaf.westeros.org/). While wikis definitely have their appeal, some people aren't a fan of the block-y side bars which often provide way more info than desired. They can get lost in the clutter, and quickly lose interest in learning anything more.
 
 ![A Wiki of Ice and Fire Homepage](http://i.imgur.com/MY3B9T4.png)
 _An image of A Wiki of Ice and Fire Homepage, as you can see it is a very busy page that may be loaded with information, but may also overwhelm some users_
