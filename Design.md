@@ -121,6 +121,44 @@ Castles encompasses all landmark castles/cities that people included hail from. 
 
 Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
 
+### API with Django REST framework
+
+Our goal was to turn the information found in the database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize classes for each model. This basically tells our api what information to pull from the model and package up. for example, in the person model we are pull attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
+'''
+class PeopleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Person
+        fields = ('id', 'first_name', 'last_name', 'status', 'bio')
+'''
+The class that does the JSON parsing is in the view.py file. It is called JSONResponse. It automatically takes in a serialized data packet and formats it accordingly.
+'''
+class JSONResponse(HttpResponse):
+    """
+    An HttpResponse that renders its content into JSON.
+    """
+    def __init__(self, data, **kwargs):
+        content = JSONRenderer().render(data)
+        kwargs['content_type'] = 'application/json'
+        super(JSONResponse, self).__init__(content, **kwargs)
+'''
+On the user side we have created special views for the api similar to our regular views for accessing our web pages. The views simply take in a GET request, looks up the requested data in the database, and serializes it using our serialize classes. We can then send this serialized data into our JSON parser and return it to the user. 
+'''
+def person_api_list(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+    if request.method == 'GET':
+        people = Person.objects.all()
+        serializer = PeopleSerializer(people, many=True)
+        return JSONResponse(serializer.data)
+'''
+The last step was to set up the url paths to get to these views. GET commands to:  /content/api/section/detail
+where section is people, castles, regions and detail is a single item in that section.
+So for example if I wanted to pull up information for Ned Stark I would simply send a GET request to:
+/content/api/people/Ned_Stark/
+This would return: 
+{"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
+
 # Tests
 ## Testing the model
 Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given paramaters and then use the instance's methods to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the paramaters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly. 
