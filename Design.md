@@ -140,7 +140,11 @@ The class that does the JSON parsing is in the view.py file. It is called JSONRe
 
 On the user side we have created special views for the api similar to our regular views for accessing our web pages. The views simply take in a GET request, looks up the requested data in the database, and serializes it using our serialize classes. We can then send this serialized data into our JSON parser and return it to the user. 
 
-
+    def person_api_list(request):
+        if request.method == 'GET':
+             people = Person.objects.all()
+             serializer = PeopleSerializer(people, many=True)
+             return JSONResponse(serializer.data)
 
 The last step was to set up the url paths to get to these views. GET commands to:          /content/api/section/detail
 where section is people, castles, regions and detail is a single item in that section.
