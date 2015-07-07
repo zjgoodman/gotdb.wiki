@@ -150,7 +150,7 @@ The last step was to set up the url paths to get to these views. GET commands to
 where section is people, castles, regions and detail is a single item in that section.
 
 So for example if I wanted to pull up information for Ned Stark I would simply send a GET request to:
-    /content/api/people/Ned_Stark/
+        /content/api/people/Ned_Stark/
 This would return: 
     {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
 
