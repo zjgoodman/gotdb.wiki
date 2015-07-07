@@ -150,7 +150,7 @@ The last step was to set up the url paths to these views. GET command:
 
     /content/api/section/detail
 
-where section is people, castles, or regions and detail is a single item in that section.
+Where section is people, castles, or regions and detail is a single item in that section.
 
 So for example if I wanted to pull up information for Ned Stark I would simply send a GET request to:
 
