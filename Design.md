@@ -146,7 +146,7 @@ On the user side we have created special views for the api similar to our regula
              serializer = PeopleSerializer(people, many=True)
              return JSONResponse(serializer.data)
 
-The last step was to set up the url paths to get to these views. GET commands to:          /content/api/section/detail
+The last step was to set up the url paths to get to these views. GET commands to:                 /content/api/section/detail
 where section is people, castles, regions and detail is a single item in that section.
 
 So for example if I wanted to pull up information for Ned Stark I would simply send a GET request to:
