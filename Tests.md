@@ -1,29 +1,31 @@
 # Tests
 ## Testing the model
-Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given paramaters and then use the instance's methods to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the paramaters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly.
+Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given parameters and then use the instance's variables to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the parameters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly.
 
 ######Example of Model Test:
 ``````
-	# Person(first_name, last_name, titles, status, bio)
-	def test_person_1 (self):
-		person 		= models.Person('Eddard',
-			'Stark',
-			'Lord of Winterfell',
-			'Dead',
-			'Neds bio')
-		first_name 	= person.get_first_name()
-		last_name 	= person.get_last_name()
-		titles 		= person.get_titles()
-		status 		= person.get_status()
-		bio 		= person.get_bio()
-		string      = person.__string__()
+	def test_person_1(self):
+        """
+        Testing Person Models
+        Create and store Person model
+        check for correct output.
+        """
+        person = models.Person(first_name='Eddard',
+                               last_name='Stark',
+                               titles='Lord of Winterfell',
+                               status='Dead',
+                               bio='Neds bio')
+        first_name = person.first_name
+        last_name = person.last_name
+        titles = person.titles
+        status = person.status
+        bio = person.bio
 
-		self.assertEqual(first_name, 'Eddard')
-		self.assertEqual(last_name,  'Stark')
-		self.assertEqual(titles,     'Lord of Winterfell')
-		self.assertEqual(status, 	 'Dead')
-		self.assertEqual(bio,        'Neds bio')
-		self.assertEqual(string, 	 'Eddard Stark')
+        self.assertEqual(first_name, 'Eddard')
+        self.assertEqual(last_name,  'Stark')
+        self.assertEqual(titles,     'Lord of Winterfell')
+        self.assertEqual(status, 	 'Dead')
+        self.assertEqual(bio,        'Neds bio')
 ``````
 _Similar for all models this is a People test, attempts to get each of the attributes and then asserts that they are equal to expected results._
 
