@@ -47,4 +47,4 @@ def test_api_get_person (self):
         expected = [{"id":2,"first_name":"Robert","last_name":"Baratheon","status":"Dead","bio":"He loves women"},{"id":3,"first_name":"Tywin","last_name":"Lannister","status":"Dead","bio":"Tywin is (was) pretty scary"},{"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}]
         self.assertEqual(actual, expected)
 ``````
-_Again showing the person version of the test, this requests a url with a certain persons name appending, then confirms that the returned attributes equal the expected._
+_Again showing the person version of the test, this requests a url with a certain subject name appended, then confirms that the returned attributes equal the expected._
