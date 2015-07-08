@@ -31,7 +31,7 @@ _Similar for all models this is a People test, attempts to get each of the attri
 ## Testing the api
 Another test that will be fully imlemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended.
 
-######Example of API Test
+######Example of API Test:
 ``````
 def test_api_get_person (self):
 		"""
