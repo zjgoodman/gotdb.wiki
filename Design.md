@@ -164,12 +164,12 @@ See [Apiary Documentation](http://docs.gotapi.apiary.io/#) for more information
 
 ##Front End with Bootstrap
 
-<Replace with Bootstrap Section>  
+**Replace with Bootstrap Section**  
 
 -------------------------------------------------------------------------------------
 
 ##Back End with Django
 
-<Replace with Django Section>  
+**Replace with Django Section**  
 
 --------------------------------------------------------------------------------------
