@@ -159,7 +159,7 @@ So for example if I wanted to pull up information for Ned Stark I would simply s
 
 This would return: {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}
 
-See [Apiary Documentation](http://docs.gotapi.apiary.io/#) for more information
+######See [Apiary Documentation](http://docs.gotapi.apiary.io/#) for more information
 -------------------------------------------------------------------------------------
 
 ##Front End with Bootstrap
