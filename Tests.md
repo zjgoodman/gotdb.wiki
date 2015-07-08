@@ -48,3 +48,20 @@ def test_api_get_person (self):
         self.assertEqual(actual, expected)
 ``````
 _Again showing the person version of the test, this requests a url with a certain subject name appended, then confirms that the returned attributes equal the expected._
+
+## Part 1 Test Results
+nosetests proj3site/populate_content --with-coverage --cover-package=populate_content --verbosity=1
+Creating test database for alias 'default'...
+...............
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+populate_content                  0      0   100%   
+populate_content.migrations       0      0   100%   
+populate_content.models          62      1    98%   139
+-----------------------------------------------------------
+TOTAL                            62      1    98%   
+----------------------------------------------------------------------
+Ran 15 tests in 0.291s
+
+OK
+Destroying test database for alias 'default'...
