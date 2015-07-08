@@ -25,5 +25,27 @@ Our unit tests for the models in phase1 are very basic.  Since there is no datab
 		self.assertEqual(bio,        'Neds bio')
 		self.assertEqual(string, 	 'Eddard Stark')
 ``````
+_Similar for all models this is a People test, attempts to get each of the attributes and then asserts that they are equal to expected results._
+
+
 ## Testing the api
-Another test that will be fully imlemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended. 
+Another test that will be fully imlemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended.
+
+######Example of API Test
+``````
+def test_api_get_person (self):
+		"""
+		Doing an http get on person 'Ned Stark'. 
+		Expecting a response with a json object
+		containing Ned Starks data members
+		"""
+		response = requests.get(self.url + 'people/Ned_Stark')
+		self.assertEqual(response.status_code, 200)
+		actual = response.json() #convert response to json obj
+		expected = [{'Name':'Ned Stark', 
+			'Title':'King of the North',
+			'Status':'Dead',
+			'Bio':'Neds bio',}]
+		self.assertEqual(actual, expected)
+``````
+_Again showing the person version of the test, this requests a url with a certain persons name appending, then confirms that the returned attributes equal the expected._
