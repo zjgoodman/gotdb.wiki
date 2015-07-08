@@ -164,12 +164,12 @@ This would return: {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead
 
 ##Front End with Bootstrap
 
-**Replace with Bootstrap Section**  
+Bootstrap provides a modular set of HTML documents, CSS stylesheets, and simple front-end JavaScript meant to serve as building blocks for sophisticated website design and layout. The layout and aesthetic design of our site is built entirely from Bootstrap templates, including both those provided by the Bootstrap developers and those offered for free by online communities; this provided us with a useful framework for HTML templates into which we could embed our scraped content.
 
 -------------------------------------------------------------------------------------
 
 ##Back End with Django
 
-**Replace with Django Section**  
+The bulk of the work happening under the hood for our site relies on Django, a Python web framework that provides the necessary tools for embedding dynamic content into HTML templates. This allowed us to re-use single HTML documents for multiple web pages by fetching whatever content we wished to display and generating valid HTML for it on-the-fly. Django (for the time being) fetches content from a very simple SQLite database; this content is in turn represented as the data members of a particular type of Python class that Django defines which represent our chosen models. Instances of these classes represent instances of our models--a Person, a Castle, or a Region--and capture the data we wish to use. We defined a Django app called populate_content, which handles HTTP requests that require (a) dynamically-generated URLs and (b) dynamic embedding of content into an HTML template based on the nature of the request (what link the user clicked on, what section of the site they were on--essentially, what data they were hoping to see).
 
 --------------------------------------------------------------------------------------
