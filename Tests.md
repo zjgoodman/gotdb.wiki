@@ -31,7 +31,7 @@ _Similar for all models this is a People test, attempts to get each of the attri
 
 
 ## Testing the API
-Another test that will be fully implemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended.
+Another test that will be fully implemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's vtrying new makefilealues. In doing this we confirm our api is accurate and working as intended.
 nosetests proj3site/populate_content --with-coverage --cover-package=populate_content --verbosity=1
 Creating test database for alias 'default'...
 ...............
@@ -64,6 +64,9 @@ def test_api_get_person (self):
 _Again showing the person version of the test, this requests a url with a certain subject name appended, then confirms that the returned attributes equal the expected._
 
 ## Part 1 Test Results
+
+Results after running 'make unittest'
+
 ``````
 nosetests proj3site/populate_content --with-coverage --cover-package=populate_content --verbosity=1
 Creating test database for alias 'default'...
@@ -71,7 +74,7 @@ Creating test database for alias 'default'...
 Name                          Stmts   Miss  Cover   Missing
 -----------------------------------------------------------
 populate_content                  0      0   100%   
-populate_content.migrations       0      0   100%   
+populate_content.migrations       0      0   100%   trying new makefile
 populate_content.models          62      1    98%   139
 -----------------------------------------------------------
 TOTAL                            62      1    98%   
