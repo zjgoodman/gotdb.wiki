@@ -30,24 +30,21 @@ Our unit tests for the models in phase1 are very basic.  Since there is no datab
 _Similar for all models this is a People test, attempts to get each of the attributes and then asserts that they are equal to expected results._
 
 
-## Testing the api
-Another test that will be fully imlemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended.
+## Testing the API
+Another test that will be fully implemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's values. In doing this we confirm our api is accurate and working as intended.
 
 ######Example of API Test:
 ``````
 def test_api_get_person (self):
-		"""
-		Doing an http get on person 'Ned Stark'. 
-		Expecting a response with a json object
-		containing Ned Starks data members
-		"""
-		response = requests.get(self.url + 'people/Ned_Stark')
-		self.assertEqual(response.status_code, 200)
-		actual = response.json() #convert response to json obj
-		expected = [{'Name':'Ned Stark', 
-			'Title':'King of the North',
-			'Status':'Dead',
-			'Bio':'Neds bio',}]
-		self.assertEqual(actual, expected)
+        """
+        Doing an http get on people.
+        Expecting a response with a json object
+        containing a collection each persons data members
+        """
+        response = requests.get(self.url + '/content/api/people/')
+        self.assertEqual(response.status_code, 200)
+        actual = response.json()  # convert response to json obj
+        expected = [{"id":2,"first_name":"Robert","last_name":"Baratheon","status":"Dead","bio":"He loves women"},{"id":3,"first_name":"Tywin","last_name":"Lannister","status":"Dead","bio":"Tywin is (was) pretty scary"},{"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead","bio":"Ned is cool"}]
+        self.assertEqual(actual, expected)
 ``````
 _Again showing the person version of the test, this requests a url with a certain persons name appending, then confirms that the returned attributes equal the expected._
