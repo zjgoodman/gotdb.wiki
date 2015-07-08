@@ -32,21 +32,7 @@ _Similar for all models this is a People test, attempts to get each of the attri
 
 ## Testing the API
 Another test that will be fully implemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's vtrying new makefilealues. In doing this we confirm our api is accurate and working as intended.
-nosetests proj3site/populate_content --with-coverage --cover-package=populate_content --verbosity=1
-Creating test database for alias 'default'...
-...............
-Name                          Stmts   Miss  Cover   Missing
------------------------------------------------------------
-populate_content                  0      0   100%   
-populate_content.migrations       0      0   100%   
-populate_content.models          62      1    98%   139
------------------------------------------------------------
-TOTAL                            62      1    98%   
-----------------------------------------------------------------------
-Ran 15 tests in 0.291s
 
-OK
-Destroying test database for alias 'default'...
 ######Example of API Test:
 ``````
 def test_api_get_person (self):
