@@ -124,14 +124,14 @@ Regions encompasses all regions where a major or minor character may hail from. 
 
 ## RESTful API with Django REST framework
 
-Our goal was to turn the information found in our database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize class for each model. This basically tells our api what information to pull from the model and package up. for example, in the person model we are pulling attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
+Our goal was to turn the information found in our database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize class for each model. This basically tells our API what information to pull from the model and package up. for example, in the person model we are pulling attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
 
     class PeopleSerializer(serializers.ModelSerializer):
         class Meta:
             model = Person
             fields = ('id', 'first_name', 'last_name', 'status', 'bio')
 
-The class that does the JSON parsing is in the view.py file. It is called JSONResponse. It automatically takes in a serialized data packet and formats it accordingly.
+The class that does the JSON parsing is in the view.py file. It is called JSONResponse. It takes in a serialized data packet and formats it accordingly.
 
     class JSONResponse(HttpResponse):
         def __init__(self, data, **kwargs):
