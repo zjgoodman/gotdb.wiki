@@ -122,7 +122,7 @@ Castles encompasses all landmark castles/cities that people included hail from. 
 Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
 ***
 
-## API with Django REST framework
+## RESTful API with Django REST framework
 
 Our goal was to turn the information found in our database into callable JSON through simple GET commands. We did this by implementing Djangos' REST framework. The first step was to create a serialize class for each model. This basically tells our api what information to pull from the model and package up. for example, in the person model we are pulling attributes such as first name, last name, status, and bio which gets packaged up for later use in converting to JSON. 
 
