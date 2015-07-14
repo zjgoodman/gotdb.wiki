@@ -32,3 +32,4 @@ The goal of this wiki is to explain the usefulness of a Game of Thrones database
 * [Django](https://www.djangoproject.com/)
 * [Rackspace](https://www.rackspace.com/)
 * [yUML](http://yuml.me/)
+* [Django REST framework](http://www.django-rest-framework.org/)
