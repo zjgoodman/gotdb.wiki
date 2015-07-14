@@ -1,0 +1,17 @@
+# API
+
+In part 2 (project #4) we implemented our api.  Several steps were involved in making this possible. First and foremost we had to update our apiary documentation to reflect the design choices we wanted our api to be able to handle. For this project that included adding an additional model "houses" to the existing documentation.  The new house model will interact with our other models in many to many relationships. This design choice was made to make our webpages more readable and more easily searched.  Also, the house page will serve as another easy way to group our other models for searching and organizing.  Our new house model looks like:
+House models correspond to families that own castles.
+A House has the following attributes that appear on its page:
+- Name
+- Words
+- Location (ForeignKey Region)
+- Castle Name (ForeignKey Castle)
+- Description
+- People (ForeignKey Person)
+
+To implement our api we used the djangorestframework.  This tool required us to create a serializer class for each model type.  For example: 
+`class PeopleSerializer(serializers.ModelSerializer):`
+    `class Meta:`
+        `model = Person`
+The serializer's purpose is to serialize/deserialize instances of that model type. By doing this we can turn these model instances into usable representations such as json.  A nice feature of the djangorestframework is that if you do not hard code the fields a serializer is looking for, then it will simply pull the fields from the model itself. This is a nice feature because now updating the model to add a field or change a field name for more clarification doesn't require you to fix the serializer.  
