@@ -11,7 +11,22 @@ A House has the following attributes that appear on its page:
 - People (ForeignKey Person)
 
 To implement our api we used the djangorestframework.  This tool required us to create a serializer class for each model type.  For example: 
-`class PeopleSerializer(serializers.ModelSerializer):`
-    `class Meta:`
-        `model = Person`
+```
+class PeopleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Person
+```
 The serializer's purpose is to serialize/deserialize instances of that model type. By doing this we can turn these model instances into usable representations such as json.  A nice feature of the djangorestframework is that if you do not hard code the fields a serializer is looking for, then it will simply pull the fields from the model itself. This is a nice feature because now updating the model to add a field or change a field name for more clarification doesn't require you to fix the serializer.  
+
+The next step was to create a view for each api call that invokes the serialzer on a specific instance or all instances of a model type. For example listing all the people in our database at /content/api/people/ was accomplished with this view:
+```
+def person_api_list(request):
+    """
+    List all people (characters).
+    """
+    if request.method == 'GET':
+        people = Person.objects.all()
+        serializer = PeopleSerializer(people, many=True)
+        return JSONResponse(serializer.data)
+```
+And just like that it is possible to query the database for all person objects and present it an a pleasent json view. 
