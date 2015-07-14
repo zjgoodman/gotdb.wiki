@@ -100,7 +100,7 @@ People encompasses both major and minor characters in the GoT universe. The Hous
 
 ### Houses:
 ###### Attributes:
-*house_id: unique identifier for house
+* house_id: unique identifier for house
 
 * name: name of the house
 
