@@ -30,4 +30,10 @@ def person_api_list(request):
         serializer = PeopleSerializer(people, many=True)
         return JSONResponse(serializer.data)
 ```
-And just like that it is possible to query the database for all person objects and present it an a pleasent json view. 
+And just like that it is possible to query the database for all person objects and present it an a pleasent json view. As of this writing near the end of part 2 (project #4), we have the following api calls implemented:
+
+-/content/api/people/ -> returns all people in json format
+-/content/api/people/ -> returns all people in json format
+-/content/api/people/ -> returns all people in json format
+-/content/api/people/ -> returns all people in json format
+-/content/api/people/ -> returns all people in json format
