@@ -1,6 +1,7 @@
 # API
 
 In part 2 (project #4) we implemented our api.  Several steps were involved in making this possible. First and foremost we had to update our apiary documentation to reflect the design choices we wanted our api to be able to handle. For this project that included adding an additional model "houses" to the existing documentation.  The new house model will interact with our other models in many to many relationships. This design choice was made to make our webpages more readable and more easily searched.  Also, the house page will serve as another easy way to group our other models for searching and organizing.  Our new house model looks like:
+
 House models correspond to families that own castles.
 A House has the following attributes that appear on its page:
 - Name
