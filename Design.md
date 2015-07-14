@@ -61,7 +61,9 @@ _Extremely similar to the find method listed above, however find_all creates a g
 
 With all needed data collected, we are left with clean-up. Many of the paragraphs pulled with find_all are riddled with brackets that were used for html coding and make the raw data very unpleasant. To fix this, the raw data was cast to a string and any brackets along with the text inside of it were removed using the two while-loops posted in the above code.
 
-Although the initial set-up of this code took a while and may seem like overkill, any future places we wish to look up can now be appended to the list without any other modification to the code needed.
+Although the initial set-up of this code took a while and may seem like overkill, any future places we wish to look up can now be appended to the list without any other modification to the code needed. 
+
+Additionally, due to the specific nature of a page when scraping data for the larger phase 2 of the website, the scraping code has become quite large with many specific checks for pages of different types. Once a specific type (e.g. region, person, place) has been parsed once though, most other pages of that type follow the same or a very close model. Instead of converting the data to json which would have caused some errors with nulls, odd parsing, and other issues, the soup was modified to print into a very readable json-style .txt format. This made finding any errors easy before saving the output as the desired json for use in the database.
 
 **More Information on Beautiful Soup:**
 
