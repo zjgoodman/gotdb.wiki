@@ -72,52 +72,83 @@ Although the initial set-up of this code took a while and may seem like overkill
 
 
 ##Database Models
-_The database is split into 3 main models: People, Castles, Regions. With our scraper, each attribute of a person contains a title with ':' followed by the attribute value._
+_The database is split into 3 main models: People, Castles, Regions. A 4th model, Houses, acts as a sort of wrapper for People and helps build connections with other models. With our scraper, each attribute of a model contains a title with ':' followed by the attribute value.
 
 ### People:
 ######Attributes:
-* First Name: First name of the character
+* person_id: unique identifier for each person
 
-* Last Name: Last name of the character
+* first_name: First name of the character
 
-* Actor: Person who plays the character in the TV show
+* last_name: Last name of the character
 
-* Titles: A list of titles the character had
+* houses: houses the character belongs to
 
-* Home: Home of the character, might be a castle
+* loyal_to: houses the character is loyal to
 
-* Status: Are they dead or alive
+* actor: Person who plays the character in the TV show
 
-* Bio: Biography of the character based primarily on the show
+* titles: A list of titles the character had
+
+* region_from: Home of the character, might be a castle
+
+* status: Are they dead or alive
+
+* bio: Biography of the character based primarily on the show
 
 People encompasses both major and minor characters in the GoT universe. The House attribute will link to the House page. Home will link to the castle page if there is one. Info for people pulled from [Westeros.org](www.westeros.org).
 
+### Houses:
+###### Attributes:
+*house_id: unique identifier for house
+
+* name: name of the house
+
+* words: Saying(s) the house is known for
+
+* sigil: description of house sigil
+
+* castles_controlled: currently controlled castles
+
+* description: description of the house
+
+* members: characters that belong to the house
+
+Houses are a major part of the Game of Thrones universe and help to see where allegiances lie. This was included to allow easier grouping of the People model, as well as allow for more connections to be drawn between the People model and others.
 
 ### Castles:
 ###### Attributes:
-* Name: Name of the castle
+* castle_id: unique identifier for each place/city/castle
 
-* Location: Which region the castle is located in
+* name: Name of the castle
 
-* Ruling Family: Past and present families that ruled over the castle/city
+* region_name: Which region the castle is located in
 
-* Description: A description of the castle and possibly a more detailed location (varies)
+* primary_house/previous_houses: Past and present families that ruled over the castle/city
 
-* History: A history of relevant events that have taken place at the castle
+* description: A description of the castle and possibly a more detailed location (varies)
+
+* history: A history of relevant events that have taken place at the castle
 
 Castles encompasses all landmark castles/cities that people included hail from. The location attribute will link to our region model. Ruling family will link to the House page related to that family. Info for castles pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
 
 ### Regions:
 ###### Attributes:
-* Name: Name of the region
+* region_id: unique identifier for each region
 
-* Capitol: Capitol city of the region
+* other_castles: other cities/places aside from the capital
 
-* Ruling Family: Past and present families that ruled over the region.
+* resident_houses: houses found in the region that do not rule
 
-* Description: A description of the region
+* name: Name of the region
 
-* History: A history of relevant events that have taken place in that region
+* capitol_name: Capitol city of the region
+
+* ruling_house/previous_ruling_houses: Past and present families that ruled over the region.
+
+* description: A description of the region
+
+* history: A history of relevant events that have taken place in that region
 
 Regions encompasses all regions where a major or minor character may hail from. The capitol attribute will link to the related castle page. Ruling family will link to the House page related to that family. Info for regions pulled from [Game of Thrones Wiki](http://gameofthrones.wikia.com/wiki/).
 ***
