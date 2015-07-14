@@ -32,11 +32,11 @@ def person_api_list(request):
 ```
 And just like that it is possible to query the database for all person objects and present it an a pleasent json view. As of this writing near the end of part 2 (project #4), we have the following api calls implemented:
 
--/content/api/people/ -> returns all people in json format
--/content/api/castles/ -> returns all castles in json format
--/content/api/regions/ -> returns all regions in json format
--/content/api/houses/ -> returns all houses in json format
--/content/api/people/{person} -> returns a single person and its attributes in json format
--/content/api/people/{castle} -> returns a single castle and its attributes in json format
--/content/api/people/{region} -> returns a single region and its attributes in json format
--/content/api/people/{house} -> returns a single house and its attributes in json format
+- /content/api/people/ -> returns all people in json format
+- /content/api/castles/ -> returns all castles in json format
+- /content/api/regions/ -> returns all regions in json format
+- /content/api/houses/ -> returns all houses in json format
+- /content/api/people/{person} -> returns a single person and its attributes in json format
+- /content/api/people/{castle} -> returns a single castle and its attributes in json format
+- /content/api/people/{region} -> returns a single region and its attributes in json format
+- /content/api/people/{house} -> returns a single house and its attributes in json format
