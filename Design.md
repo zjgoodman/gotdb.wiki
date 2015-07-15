@@ -209,17 +209,23 @@ The bulk of the work happening under the hood for our site relies on Django, a P
 
 In part 2, the models implemented in Django served as the framework for our MySQL database and the logical relations therein: a Person connects to the House or Houses they are part of and vice versa, a Region connects to several Castles, and each Castle points back to a single Region, and so on. These relationships are defined as Fields within each Django model. For the Castle to Region relation, for instance, we have
 
-`region_name     = models.ForeignKey(Region, null=True)`
+```
+region_name     = models.ForeignKey(Region, null=True)
+```
 
 which defines a one-to-one relationship. For the reverse (Region to Castle), we have
 
-`capital_name  = models.ForeignKey('Castle', null=True)
- other_castles = models.ManyToManyField('Castle', blank=True, related_name='castles_in_region')`
+```
+capital_name  = models.ForeignKey('Castle', null=True)
+other_castles = models.ManyToManyField('Castle', blank=True, related_name='castles_in_region')
+```
 
 which defines both a one-to-one (each Region has a single capital) and one-to-many (most Regions have more than one Castle) relationship. Models also contain simpler Fields (TextFields and CharFields, mostly) that contain basic datatypes associated with the model (a name, or a description, for instance). As an example,
 
-`region_id  = models.CharField(max_length=200, null=True)
- name       = models.CharField(max_length=200, null=True)`
+```
+region_id  = models.CharField(max_length=200, null=True)
+name       = models.CharField(max_length=200, null=True)
+```
 
 defines a unique identifier for a region (region_id) and a more human-readable name (name).
 
@@ -227,10 +233,12 @@ Each model is translated by Django into a set of empty database tables whose col
 
 From here, Django handles HTTP requests for a House page by assembling a context--essentially, a Python dictionary--that (following the same example) associates the key 'people' with an iterable across all of the People we looked up with our MySQL query, along with various other attributes we will want to display as part of our HTML page:
 
-`context = {'house'      : house, 
-            'people'     : house.members.all(), 
-            'description': format_html_join('\n', '<p>{0}</p>', ((force_text(p),) for p in re.split("<p>|</p>", house.description))),
-            'castles'    : house.castles_controlled.all(),}`
+```
+context = {'house'      : house, 
+           'people'     : house.members.all(), 
+           'description': format_html_join('\n', '<p>{0}</p>', ((force_text(p),) for p in re.split("<p>|</p>", house.description))),
+           'castles'    : house.castles_controlled.all(),}
+```
 
 Along with an HTML template, "context" is passed as an argument to the Django 'render' function, which assembles a functional HTML document by filling in template tags and filters in our HTML template with the values defined in our context.
 
