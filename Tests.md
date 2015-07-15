@@ -1,5 +1,6 @@
 # Tests
 ## Testing the model
+#### Part 1
 Our unit tests for the models in phase1 are very basic.  Since there is no database yet, they simply create an instance of each model with given parameters and then use the instance's variables to access its data members and compare to the expected values. Eventually these tests will prove our models are interacting with the database as expected. Creating a model instance won't just simply assign the parameters to its data members. Instead, it will store these values inside the database.  Then, we can use the model's get_member_data() methods to access the database and prove that data was stored correctly.
 
 ######Example of Model Test:
@@ -29,6 +30,30 @@ Our unit tests for the models in phase1 are very basic.  Since there is no datab
 ``````
 _Similar for all models this is a People test, attempts to get each of the attributes and then asserts that they are equal to expected results._
 
+####Part 2
+We implemented our tests very similarly to part 1. We simply create a instance of a class (model) and test the values to make sure everything is being stored correctly. The main difference are the checks on our foreign keys. We needed to make sure that these were linking correctly so we are created instances of these classes as well and linking them accordingly. 
+
+######Example of Model Test:
+``````
+def setUp(self):
+ self.region = Region.objects.create(name="it has castles",
+                                     capital_name=Castle.objects.create(name='whatever'),
+                                     ruling_house=House.objects.create(name='that one house'),
+                                     description='may the lord bless your soul')
+
+
+def test_region_names_1(self):
+        """
+        Testing region Models
+        Create and store Region model
+        check for correct output.
+        """
+        self.assertEqual(self.region.__str__(), 'it has castles')
+        self.assertEqual(self.region.capital_name.__str__(), 'whatever')
+        self.assertEqual(self.region.ruling_house.__str__(), 'that one house')
+        self.assertEqual(self.region.description, 'may the lord bless your soul')
+``````
+We use the method setup() to store variables that will be used by all test so that each test gets a fresh instance each time. We then call each test such as the one above and compare their output with what is expected. 
 
 ## Testing the API
 
