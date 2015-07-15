@@ -199,10 +199,40 @@ This would return: {"id":1,"first_name":"Ned","last_name":"Stark","status":"Dead
 
 Bootstrap provides a modular set of HTML documents, CSS stylesheets, and simple front-end JavaScript meant to serve as building blocks for sophisticated website design and layout. The layout and aesthetic design of our site is built entirely from Bootstrap templates, including both those provided by the Bootstrap developers and those offered for free by online communities; this provided us with a useful framework for HTML templates into which we could embed our scraped content.
 
+In part two, we continued to build CSS and HTML on top of the basic framework built with Bootstrap in part one, utilizing greater customization of the stylesheets and HTML documents as we became more familiar with their structure and syntax. We added images and customized the layout to be clean, logical, and readable, focusing on using pictures and visual blocks to keep navigation simple and easy-to-follow.
+
 -------------------------------------------------------------------------------------
 
 ##Back End with Django
 
 The bulk of the work happening under the hood for our site relies on Django, a Python web framework that provides the necessary tools for embedding dynamic content into HTML templates. This allowed us to re-use single HTML documents for multiple web pages by fetching whatever content we wished to display and generating valid HTML for it on-the-fly. Django (for the time being) fetches content from a very simple SQLite database; this content is in turn represented as the data members of a particular type of Python class that Django defines which represent our chosen models. Instances of these classes represent instances of our models--a Person, a Castle, or a Region--and capture the data we wish to use. We defined a Django app called populate_content, which handles HTTP requests that require (a) dynamically-generated URLs and (b) dynamic embedding of content into an HTML template based on the nature of the request (what link the user clicked on, what section of the site they were on--essentially, what data they were hoping to see).
 
+In part 2, the models implemented in Django served as the framework for our MySQL database and the logical relations therein: a Person connects to the House or Houses they are part of and vice versa, a Region connects to several Castles, and each Castle points back to a single Region, and so on. These relationships are defined as Fields within each Django model. For the Castle to Region relation, for instance, we have
+
+`region_name     = models.ForeignKey(Region, null=True)`
+
+which defines a one-to-one relationship. For the reverse (Region to Castle), we have
+
+`capital_name  = models.ForeignKey('Castle', null=True)
+ other_castles = models.ManyToManyField('Castle', blank=True, related_name='castles_in_region')
+`
+
+which defines both a one-to-one (each Region has a single capital) and one-to-many (most Regions have more than one Castle) relationship. Models also contain simpler Fields (TextFields and CharFields, mostly) that contain basic datatypes associated with the model (a name, or a description, for instance). As an example,
+
+`region_id  = models.CharField(max_length=200, null=True)
+ name       = models.CharField(max_length=200, null=True)`
+
+defines a unique identifier for a region (region_id) and a more human-readable name (name).
+
+Each model is translated by Django into a set of empty database tables whose columns correspond to individual fields and whose rows represent individual instances of that model. Once these tables were migrated into our MySQL server on Rackspace, we were able to execute SQL commands to define individual People, Regions, Castles, and Houses, along with the myriad connections between them, and then run SQL queries to generate sets satisfying particular requirements. Each House page, for example, has a table of People belonging to that House. This table was created by querying the database for People whose "loyal_to" field equaled that particular House, then storing those People in the House models' "members" field.
+
+From here, Django handles HTTP requests for a House page by assembling a context--essentially, a Python dictionary--that (following the same example) associates the key 'people' with an iterable across all of the People we looked up with our MySQL query, along with various other attributes we will want to display as part of our HTML page:
+
+`context = {'house'      : house, 
+            'people'     : house.members.all(), 
+            'description': format_html_join('\n', '<p>{0}</p>', ((force_text(p),) for p in re.split("<p>|</p>", house.description))),
+            'castles'    : house.castles_controlled.all(),}
+`
+
+Along with an HTML template, "context" is passed as an argument to the Django 'render' function, which assembles a functional HTML document by filling in template tags and filters in our HTML template with the values defined in our context.
 --------------------------------------------------------------------------------------
