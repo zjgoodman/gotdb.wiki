@@ -70,3 +70,21 @@ Ran 15 tests in 0.291s
 OK
 Destroying test database for alias 'default'...
 ``````
+
+## Part 2 Test Results
+In part two we have removed nosetest and opted to use standard coverage. Coverage runs along side our test case run and takes notes of what lines ran. It then reports back with a percentage of lines ran and which lines were not tested. Coverage tries to report back on all files used during the testing process. We wanted to discourage this as many of these files were created automatically by Django. In order to do this we need to use the --source <file> arguments. Coverage will only track and report information on these listed files. This allows us to only get a report on models.py. Results after running 'make unittest': 
+``````
+coverage3 run --source proj3site/populate_content/models.py --branch proj3site/manage.py test proj3site/populate_content
+
+Creating test database for alias 'default'...
+
+..
+----------------------------------------------------------------------
+Ran 6 tests in 5.858s
+
+OK
+Destroying test database for alias 'default'...
+coverage3 report -m
+Name                                Stmts   Miss Branch BrMiss  Cover   Missing
+-------------------------------------------------------------------------------
+proj3site/populate_content/models      68      2      2      1    96%   43, 183
