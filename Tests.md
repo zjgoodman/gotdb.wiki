@@ -31,6 +31,8 @@ _Similar for all models this is a People test, attempts to get each of the attri
 
 
 ## Testing the API
+
+#### Part 1
 Another test that will be fully implemented in phase two is confirming our api is working as intended. The format for this type of testing is to create a GET request to a specific page on our site and compare the response object with an expected json object's vtrying new makefilealues. In doing this we confirm our api is accurate and working as intended.
 
 ######Example of API Test:
@@ -48,6 +50,28 @@ def test_api_get_person (self):
         self.assertEqual(actual, expected)
 ``````
 _Again showing the person version of the test, this requests a url with a certain subject name appended, then confirms that the returned attributes equal the expected._
+
+#### Part 2
+REST API testing is fully updated with tests for each section of the API (People, regions, castles, houses). We simply request a response from the api url and analyze the data that was returned. We use a GET command to receive the data and load it into json. We then check that the returned response is 200 and that the data matches our expected values. 
+
+######Example of API Test:
+``````
+ def test_api_get_person (self):
+        """
+        Doing an http get on people.
+        Expecting a response with a json object
+        containing a collection of each persons data members
+        """
+        response = requests.get(self.url + '/content/api/people/eddard_stark')
+        self.assertEqual(response.status_code, 200)
+        actual = response.json()  # convert response to json obj
+
+        #check response
+        self.assertEqual("Eddard", actual['first_name'])
+        self.assertEqual("Stark", actual['last_name'])
+        self.assertEqual("Deceased", actual['status'])
+``````
+This the the test for getting a specific person named Eddard Stark. 
 
 ## Part 1 Test Results
 
