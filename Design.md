@@ -214,8 +214,7 @@ In part 2, the models implemented in Django served as the framework for our MySQ
 which defines a one-to-one relationship. For the reverse (Region to Castle), we have
 
 `capital_name  = models.ForeignKey('Castle', null=True)
- other_castles = models.ManyToManyField('Castle', blank=True, related_name='castles_in_region')
-`
+ other_castles = models.ManyToManyField('Castle', blank=True, related_name='castles_in_region')`
 
 which defines both a one-to-one (each Region has a single capital) and one-to-many (most Regions have more than one Castle) relationship. Models also contain simpler Fields (TextFields and CharFields, mostly) that contain basic datatypes associated with the model (a name, or a description, for instance). As an example,
 
@@ -231,8 +230,8 @@ From here, Django handles HTTP requests for a House page by assembling a context
 `context = {'house'      : house, 
             'people'     : house.members.all(), 
             'description': format_html_join('\n', '<p>{0}</p>', ((force_text(p),) for p in re.split("<p>|</p>", house.description))),
-            'castles'    : house.castles_controlled.all(),}
-`
+            'castles'    : house.castles_controlled.all(),}`
 
 Along with an HTML template, "context" is passed as an argument to the Django 'render' function, which assembles a functional HTML document by filling in template tags and filters in our HTML template with the values defined in our context.
+
 --------------------------------------------------------------------------------------
