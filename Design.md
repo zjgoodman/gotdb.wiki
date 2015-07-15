@@ -231,7 +231,7 @@ defines a unique identifier for a region (region_id) and a more human-readable n
 
 Each model is translated by Django into a set of empty database tables whose columns correspond to individual fields and whose rows represent individual instances of that model. Once these tables were migrated into our MySQL server on Rackspace, we were able to execute SQL commands to define individual People, Regions, Castles, and Houses, along with the myriad connections between them, and then run SQL queries to generate sets satisfying particular requirements. Each House page, for example, has a table of People belonging to that House. This table was created by querying the database for People whose "loyal_to" field equaled that particular House, then storing those People in the House models' "members" field.
 
-From here, Django handles HTTP requests for a House page by assembling a context--essentially, a Python dictionary--that (following the same example) associates the key 'people' with an iterable across all of the People we looked up with our MySQL query, along with various other attributes we will want to display as part of our HTML page:
+From here, Django handles HTTP requests for a House page in views.py by assembling a context--essentially, a Python dictionary--that (following the same example) associates the key 'people' with an iterable across all of the People we looked up with our MySQL query, along with various other attributes we will want to display as part of our HTML page:
 
 ```
 context = {'house'      : house, 
@@ -240,6 +240,20 @@ context = {'house'      : house,
            'castles'    : house.castles_controlled.all(),}
 ```
 
-Along with an HTML template, "context" is passed as an argument to the Django 'render' function, which assembles a functional HTML document by filling in template tags and filters in our HTML template with the values defined in our context.
+Along with an HTML template, "context" is passed as an argument to the Django 'render' function, which assembles a functional HTML document by filling in template tags and filters in our HTML template with the values defined in our context. For example,
+
+```
+{% if people %}      
+  <ul>
+    {% for person in people %}
+      <li><a href="/content/people/{{ person.person_id }}/">{{ person }}</a></li>       
+    {% endfor %}
+  </ul>
+{% else %}
+    <p>No people are available.</p>
+{% endif %}
+```
+
+first uses an if-statement (enclosed in {% ... %}) to check if there are any people in 'people' (which Django replaces with the iterable we defined as a value in the context we sent to render); if there are, the template iterates through the list and outputs the HTML we specify--here, a list-item with a link to the person's page, displayed to the user as the person's name. This simple technique allows for the creation of dynamic sites encompassing potentially vast amounts of data with only a handful of HTML documents. 
 
 --------------------------------------------------------------------------------------
