@@ -13,4 +13,17 @@ class PersonIndex(indexes.SearchIndex, indexes.Indexable):
     def index_queryset(self, using=None):
          return self.get_model()._default_manager.all()
 ```
+What this code essentially does is gather all of our Person objects and create a set of them that is indexable and searchable through Haystacks api. From here we can create indexes for each of our Person objects. Once we have those we have to tell Haystack which fields are we want to be able include in our search.  For example, if we just used a Person's name field to search by, then we would not have many results. If instead, we use that same Person object and also return the castles they control and what house they are in etc, then we fill out the search results much better. Way more is returned by increasing the number of Person object fields that are indexed. For example, our Person object index looks like:
+
+```
+{{ object.first_name }}
+{{ object.last_name }}
+{{ object.houses }}
+{{ object.titles }}
+{{ object.castles_controlled }}
+{{ object.status }}
+{{ object.actor }}
+{{ object.bio }}
+```
+As you can imagine, by using many fields in all our models, our search results becomes very robust and include a lot of interactions between the models which is desirable. 
 
