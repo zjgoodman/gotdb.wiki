@@ -3,6 +3,6 @@ We were tasked with implementing GoToPaws' API into our website. We decided to d
 url = urlopen("http://gotopaws.me/api/pets/")
 pets = json.loads(url.read().decode(url.info().get_param('charset') or 'utf-8'))
 ```
-Once we had all of the data stored as JSON files we needed to create models for the data. GoToPaws has three sections Pets, Shelters, and Cities. We created a model for each of these sections and included the fields found in their API documentation. We then made a migration to take note of the model changes. after this we loaded the json files into our database using python3 proj3site/manage.py loaddata pets.json. We could now get all of their information and load it into a webpage.
+Once we had all of the data stored as JSON files we needed to create models for the data. GoToPaws has three sections Pets, Shelters, and Cities. We created a model for each of these sections and included the fields found in their API documentation. We then made a migration to take note of the model changes. After this we loaded the json files into our database using python3 proj3site/manage.py loaddata pets.json. We can now load all of the data into a webpage.
 
 ####UPDATE WITH HOW OUR WEBPAGE WORKS FOR THIS SECTION.
