@@ -28,5 +28,15 @@ What this code essentially does is gather all of our Person objects and create a
 {{ object.actor }}
 {{ object.bio }}
 ```
-As you can imagine, by using many fields in all our models, our search results becomes very robust and include a lot of interactions between the models which is desirable. 
+As you can imagine, by using many fields in all our models, our search results becomes very robust and include a lot of interactions between the models which is desirable. At this point our basic search worked and returned several relations between different types of models! However, we still needed to add a contextual component to our search results. For instance, when we searched "Stark", a ton of results popped up as expected but it was unclear why some results did. The goal was to add some context of where the search key was found and what caused that model instance to be included in the search results.  This turned out to be a quite the headache but we eventually we able to get a basic implementation of this running. We did this by modifying the search.html file and adding the following line 
+```
+{% highlight result.get_stored_fields.text with query max_length 2000 %}
+```
+By doing this we got the result object's fields and printed out the text. This was originally an enormous text area because if the search keyword was located in a person's biography, for example, the whole biography was included in the output. Once we added the "highlight" function, that massive wall of text was cut down to the first instance of the search keyword and then the next "max_length" chars that followed while also highlighting the search keyword. To get the highlight function working, we needed to define a custum css class called "highlighted" and choose the color and style of our highlighted search keywords.
+```
+.highlighted{
+    background:yellow;
+}
+```
+After all of this we have a rough implementation of the context of where our search results are coming from. This made our search page look much more robust and was also more informative to the user at a glance. Now the user doesn't have to click and follow each search link only to realize the search keyword is included only once at the very bottom of the page.  
 
